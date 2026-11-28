@@ -431,3 +431,50 @@ a.product-thumb { display: block; }
 .demo-bar { background: var(--text); color: var(--bg); text-align: center; font-size: 12px; letter-spacing: 0.04em; line-height: 1.6; padding: 7px 16px; }
 .demo-footnote { color: var(--text); }
 @media (max-width: 480px) { .demo-bar { font-size: 11px; letter-spacing: 0; padding: 6px 10px; } }
+
+/* ---------- STYLE & CARE / プロモーション枠 ---------- */
+.care-card { display: grid; grid-template-columns: 1fr 1.2fr; gap: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.care-card:hover { border-color: var(--accent); }
+.care-card-img { display: block; min-height: 220px; position: relative; }
+.care-card-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.care-card-body { display: flex; flex-direction: column; gap: 10px; padding: 24px; justify-content: center; }
+.care-card-body strong { font-size: 18px; line-height: 1.6; }
+.care-card-tag, .sc-tag { align-self: flex-start; display: inline-block; font-size: 12px; color: var(--olive); border: 1px solid var(--olive); border-radius: 999px; padding: 2px 12px; }
+.care-card-text { font-size: 14px; color: var(--text-soft); line-height: 1.8; }
+.care-card-more { font-size: 13px; color: var(--accent); }
+@media (max-width: 639px) { .care-card { grid-template-columns: 1fr; } .care-card-img { min-height: 180px; } }
+
+.sc-h1 { font-size: 28px; line-height: 1.5; margin-top: 12px; }
+@media (max-width: 639px) { .sc-h1 { font-size: 22px; } }
+.sc-meta { font-size: 13px; color: var(--text-soft); margin-top: 12px; }
+.sc-article { max-width: 780px; line-height: 1.95; }
+.sc-article h2 { font-size: 22px; margin: 48px 0 16px; padding-left: 12px; border-left: 4px solid var(--accent); line-height: 1.5; }
+.sc-article p { margin-bottom: 16px; }
+.sc-article ul, .sc-article ol { margin: 0 0 16px 1.4em; }
+.sc-article li { margin-bottom: 8px; }
+.sc-lead { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; margin: 24px 0; }
+.sc-fig { margin: 24px 0; border-radius: 12px; overflow: hidden; background: var(--bg-alt); }
+.sc-fig img { width: 100%; height: auto; display: block; }
+.sc-toc { background: var(--bg-alt); border-radius: 12px; padding: 18px 22px; margin: 24px 0; font-size: 14px; }
+.sc-toc ol { margin: 8px 0 0 1.4em; }
+.sc-toc a:hover { color: var(--accent); }
+.sc-steps li { padding-left: 4px; }
+.table-wrap { overflow-x: auto; margin: 16px 0 24px; }
+.sc-table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14px; background: var(--surface); }
+.sc-table th, .sc-table td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; line-height: 1.7; }
+.sc-table thead th { background: var(--bg-alt); }
+.sc-related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+.sc-rel-card { display: flex; flex-direction: column; gap: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; line-height: 1.6; }
+.sc-rel-card:hover { border-color: var(--accent); }
+.sc-rel-card small { color: var(--text-soft); font-size: 12px; }
+.sc-more-links { font-size: 14px; }
+.sc-more-links a, .sc-lead a { text-decoration: underline; }
+@media (max-width: 639px) { .sc-related-grid { grid-template-columns: 1fr; } }
+
+.promo-box { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; background: var(--surface); border: 1px solid var(--accent); border-radius: 14px; padding: 22px; margin: 32px 0; }
+.promo-label { font-size: 12px; color: #fff; background: var(--accent); border-radius: 999px; padding: 2px 12px; }
+.promo-headline { font-size: 22px; }
+.promo-period { font-size: 14px; color: var(--text-soft); }
+.coupon-card { width: 100%; text-align: center; border: 2px dashed var(--accent); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 6px; background: var(--bg); }
+.coupon-code { font-size: 22px; letter-spacing: .12em; font-weight: 700; color: var(--accent); }
+.coupon-title, .coupon-note { font-size: 12px; color: var(--text-soft); }
