@@ -4,6 +4,7 @@
 // 商品を増やしたい場合はこの配列に追記してください。
 //   colors : 商品ページで選べるカラー(先頭が、商品画像のカラー)
 //   sizes  : 商品ページで選べるサイズ
+//   slug   : 商品ページのURL(products/<slug>.html)に使う英字の名前
 // ============================================================
 const SIZES_APPAREL = ["S", "M", "L"];
 const SIZES_SHOES = ["23.0", "24.0", "25.0"];
@@ -13,6 +14,7 @@ const PRODUCTS = [
   {
     id: "1",
     sku: "SKU001",
+    slug: "ribbon-blouse",
     name: "リボンブラウス",
     category: "トップス",
     price: 7900,
@@ -25,6 +27,7 @@ const PRODUCTS = [
   {
     id: "2",
     sku: "SKU002",
+    slug: "mermaid-skirt",
     name: "マーメイドスカート",
     category: "ボトムス",
     price: 12900,
@@ -37,6 +40,7 @@ const PRODUCTS = [
   {
     id: "3",
     sku: "SKU003",
+    slug: "wool-jacket",
     name: "ウールジャケット",
     category: "アウター",
     price: 30000,
@@ -49,6 +53,7 @@ const PRODUCTS = [
   {
     id: "4",
     sku: "SKU004",
+    slug: "short-boots",
     name: "ショートブーツ",
     category: "シューズ",
     price: 19800,
@@ -61,6 +66,7 @@ const PRODUCTS = [
   {
     id: "5",
     sku: "SKU005",
+    slug: "cashmere-mohair-sweater",
     name: "カシミアのモヘアセーター",
     category: "トップス",
     price: 40000,
@@ -73,6 +79,7 @@ const PRODUCTS = [
   {
     id: "6",
     sku: "SKU006",
+    slug: "cashmere-wool-coat",
     name: "カシミアのウールコート",
     category: "アウター",
     price: 109000,
@@ -85,6 +92,7 @@ const PRODUCTS = [
   {
     id: "7",
     sku: "SKU007",
+    slug: "knit-dress",
     name: "ニットワンピース",
     category: "ワンピース",
     price: 15900,
@@ -97,6 +105,7 @@ const PRODUCTS = [
   {
     id: "8",
     sku: "SKU008",
+    slug: "wide-pants",
     name: "ワイドパンツ",
     category: "ボトムス",
     price: 11900,
@@ -109,6 +118,7 @@ const PRODUCTS = [
   {
     id: "9",
     sku: "SKU009",
+    slug: "cable-knit-cardigan",
     name: "ケーブルニットカーディガン",
     category: "トップス",
     price: 12900,
@@ -121,6 +131,7 @@ const PRODUCTS = [
   {
     id: "10",
     sku: "SKU010",
+    slug: "loafers",
     name: "ローファー",
     category: "シューズ",
     price: 15800,
@@ -133,6 +144,7 @@ const PRODUCTS = [
   {
     id: "11",
     sku: "SKU011",
+    slug: "canvas-tote",
     name: "キャンバストートバッグ",
     category: "バッグ",
     price: 6900,
@@ -145,6 +157,7 @@ const PRODUCTS = [
   {
     id: "12",
     sku: "SKU012",
+    slug: "wool-muffler",
     name: "ウールマフラー",
     category: "小物",
     price: 12900,
@@ -155,6 +168,11 @@ const PRODUCTS = [
     image: "assets/images/product-12.jpg"
   }
 ];
+
+// 商品ページのURL(商品ごとの静的ページ)。prefix は、階層が違うページから呼ぶ時の "../" など
+function productUrl(product, prefix) {
+  return (prefix || "") + "products/" + product.slug + ".html";
+}
 
 // ラインナップの絞り込み用カテゴリ(表示順)
 const PRODUCT_CATEGORIES = ["トップス", "ワンピース", "ボトムス", "アウター", "シューズ", "バッグ", "小物"];
