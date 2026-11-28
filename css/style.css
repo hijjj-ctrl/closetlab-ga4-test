@@ -232,6 +232,9 @@ a.product-thumb { display: block; }
 }
 .catalog-banner h2 { font-size: 26px; margin: 8px 0 12px; }
 .catalog-banner p { color: var(--text-soft); margin: 0 0 24px; }
+.catalog-cover { display: block; width: 100%; max-width: 300px; margin: 0 auto 24px; border-radius: 4px; overflow: hidden; box-shadow: 0 6px 24px rgba(59,47,38,.15); transition: transform .2s; }
+.catalog-cover:hover { transform: translateY(-2px); }
+.catalog-cover img { display: block; width: 100%; height: auto; }
 @media (max-width: 639px) {
   .catalog-banner { padding: 36px 18px; }
   .catalog-banner h2 { font-size: 20px; word-break: keep-all; }
