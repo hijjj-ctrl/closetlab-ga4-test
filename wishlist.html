@@ -147,7 +147,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           '<h3>' + w.name + '</h3>' +
           '<div class="product-price">¥' + w.price.toLocaleString() + '</div>' +
           '<div class="product-actions">' +
-            '<a class="btn-outline btn" href="product.html?id=' + w.id + '">詳細を見る</a>' +
+            '<a class="btn-outline btn" href="' + productUrl(getProductById(w.id)) + '">詳細を見る</a>' +
             '<button class="btn-outline btn" data-remove-wish="' + w.id + '" style="flex:0 0 auto">削除</button>' +
           '</div>' +
         '</div>' +

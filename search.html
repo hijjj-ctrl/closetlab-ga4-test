@@ -155,7 +155,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       html += '<h3 style="font-size:14px;letter-spacing:0.05em;color:var(--olive);margin-bottom:12px">商品</h3>';
       html += '<div class="journal-list" style="margin-bottom:32px">';
       productHits.forEach(p => {
-        html += '<a class="journal-item" href="product.html?id=' + p.id + '"><span class="journal-thumb" style="background:' + p.color + '"><img src="' + p.image + '" alt="" onerror="this.remove()"></span><span>' + p.name + '<br><span style="color:var(--text-soft);font-size:12px">¥' + p.price.toLocaleString() + '</span></span></a>';
+        html += '<a class="journal-item" href="' + productUrl(p) + '"><span class="journal-thumb" style="background:' + p.color + '"><img src="' + p.image + '" alt="" onerror="this.remove()"></span><span>' + p.name + '<br><span style="color:var(--text-soft);font-size:12px">¥' + p.price.toLocaleString() + '</span></span></a>';
       });
       html += '</div>';
     }

@@ -136,7 +136,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="store-head">
       <span class="eyebrow">ONLINE STORE</span>
     </div>
-    <div class="h-scroll h-scroll-3" id="row-new"><div class="mini-card"><div class="mini-thumb-wrap"><a class="mini-thumb" href="product.html?id=6" data-view-detail="6" aria-label="カシミアのウールコートの詳細を見る" style="background:#C49A6C"><img src="assets/images/product-6.jpg" alt="カシミアのウールコート" loading="lazy" onerror="this.remove()"></a><button type="button" class="mini-wish" data-quick-wish="6" aria-label="お気に入りに追加">♡</button></div><a class="mini-name" href="product.html?id=6" data-view-detail="6">カシミアのウールコート</a><div class="mini-price">¥109,000</div></div><div class="mini-card"><div class="mini-thumb-wrap"><a class="mini-thumb" href="product.html?id=7" data-view-detail="7" aria-label="ニットワンピースの詳細を見る" style="background:#8FA3B5"><img src="assets/images/product-7.jpg" alt="ニットワンピース" loading="lazy" onerror="this.remove()"></a><button type="button" class="mini-wish" data-quick-wish="7" aria-label="お気に入りに追加">♡</button></div><a class="mini-name" href="product.html?id=7" data-view-detail="7">ニットワンピース</a><div class="mini-price">¥15,900</div></div><div class="mini-card"><div class="mini-thumb-wrap"><a class="mini-thumb" href="product.html?id=2" data-view-detail="2" aria-label="マーメイドスカートの詳細を見る" style="background:#B5543A"><img src="assets/images/product-2.jpg" alt="マーメイドスカート" loading="lazy" onerror="this.remove()"></a><button type="button" class="mini-wish" data-quick-wish="2" aria-label="お気に入りに追加">♡</button></div><a class="mini-name" href="product.html?id=2" data-view-detail="2">マーメイドスカート</a><div class="mini-price">¥12,900</div></div></div>
+    <div class="h-scroll h-scroll-3" id="row-new"><div class="mini-card"><div class="mini-thumb-wrap"><a class="mini-thumb" href="products/cashmere-wool-coat.html" data-view-detail="6" aria-label="カシミアのウールコートの詳細を見る" style="background:#C49A6C"><img src="assets/images/product-6.jpg" alt="カシミアのウールコート" loading="lazy" onerror="this.remove()"></a><button type="button" class="mini-wish" data-quick-wish="6" aria-label="お気に入りに追加">♡</button></div><a class="mini-name" href="products/cashmere-wool-coat.html" data-view-detail="6">カシミアのウールコート</a><div class="mini-price">¥109,000</div></div><div class="mini-card"><div class="mini-thumb-wrap"><a class="mini-thumb" href="products/knit-dress.html" data-view-detail="7" aria-label="ニットワンピースの詳細を見る" style="background:#8FA3B5"><img src="assets/images/product-7.jpg" alt="ニットワンピース" loading="lazy" onerror="this.remove()"></a><button type="button" class="mini-wish" data-quick-wish="7" aria-label="お気に入りに追加">♡</button></div><a class="mini-name" href="products/knit-dress.html" data-view-detail="7">ニットワンピース</a><div class="mini-price">¥15,900</div></div><div class="mini-card"><div class="mini-thumb-wrap"><a class="mini-thumb" href="products/mermaid-skirt.html" data-view-detail="2" aria-label="マーメイドスカートの詳細を見る" style="background:#B5543A"><img src="assets/images/product-2.jpg" alt="マーメイドスカート" loading="lazy" onerror="this.remove()"></a><button type="button" class="mini-wish" data-quick-wish="2" aria-label="お気に入りに追加">♡</button></div><a class="mini-name" href="products/mermaid-skirt.html" data-view-detail="2">マーメイドスカート</a><div class="mini-price">¥12,900</div></div></div>
     <div class="center store-more"><a href="products.html" class="btn btn-lg" id="all-products-link">すべての商品を見る</a></div>
   </div>
 </section>
@@ -273,7 +273,7 @@ function initProductGrid(opts) {
     currentCategory = cat;
     const items = cat === "ALL" ? opts.products : opts.products.filter(function (p) { return p.category === cat; });
     grid.innerHTML = items.map(function (p) {
-      const href = 'product.html?id=' + p.id;
+      const href = productUrl(p);
       return '<div class="product-card">' +
         '<a class="product-thumb" href="' + href + '" data-view-detail="' + p.id + '" aria-label="' + p.name + 'の詳細を見る" style="background:' + p.color + '"><img src="' + p.image + '" alt="' + p.name + '" onerror="this.remove()"></a>' +
         '<div class="product-body">' +
@@ -351,7 +351,7 @@ function initProductGrid(opts) {
 function initMiniRow(opts) {
   const root = document.getElementById(opts.rootId);
   root.innerHTML = opts.products.map(function (p, i) {
-    const href = 'product.html?id=' + p.id;
+    const href = productUrl(p);
     return '<div class="mini-card">' +
       '<div class="mini-thumb-wrap">' +
         '<a class="mini-thumb" href="' + href + '" data-view-detail="' + p.id + '" aria-label="' + p.name + 'の詳細を見る" style="background:' + p.color + '"><img src="' + p.image + '" alt="' + p.name + '" loading="lazy" onerror="this.remove()"></a>' +
