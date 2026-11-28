@@ -174,6 +174,12 @@ function productUrl(product, prefix) {
   return (prefix || "") + "products/" + product.slug + ".html";
 }
 
+// カテゴリごとのページ(category/<slug>.html)。prefix は、階層が違うページから呼ぶ時の "../" など
+const CATEGORY_SLUGS = { "トップス": "tops", "ワンピース": "onepiece", "ボトムス": "bottoms", "アウター": "outerwear", "シューズ": "shoes", "バッグ": "bags", "小物": "accessories" };
+function categoryUrl(category, prefix) {
+  return (prefix || "") + "category/" + CATEGORY_SLUGS[category] + ".html";
+}
+
 // ラインナップの絞り込み用カテゴリ(表示順)
 const PRODUCT_CATEGORIES = ["トップス", "ワンピース", "ボトムス", "アウター", "シューズ", "バッグ", "小物"];
 
