@@ -426,3 +426,8 @@ a.product-thumb { display: block; }
   .h-scroll-3 .mini-price { font-size: 12px; }
   .h-scroll-3 .mini-wish { width: 28px; height: 28px; font-size: 14px; right: 5px; bottom: 5px; }
 }
+
+/* ---------- デモサイトの表記(全ページ上部の帯とフッター) ---------- */
+.demo-bar { background: var(--text); color: var(--bg); text-align: center; font-size: 12px; letter-spacing: 0.04em; line-height: 1.6; padding: 7px 16px; }
+.demo-footnote { color: var(--text); }
+@media (max-width: 480px) { .demo-bar { font-size: 11px; letter-spacing: 0; padding: 6px 10px; } }
