@@ -100,22 +100,23 @@ body.menu-open .site-header { background: var(--bg); backdrop-filter: none; }
 .menu-panel a { display: block; padding: 14px 0; border-bottom: 1px solid var(--border); font-size: 16px; letter-spacing: 0.06em; }
 .menu-panel a:active { color: var(--accent); }
 
-/* ヘッダー: 項目が多いため、1260px以上でメニューを横並びにする(それ未満はハンバーガー) */
+/* ヘッダー: 項目が多いため、1360px以上でメニューを横並びにする(それ未満はハンバーガー) */
 .site-header .container { gap: 12px; }
 @media (max-width: 400px) { .site-header .container { padding: 0 16px; } .header-actions { gap: 8px; } .header-search input { width: 40px; } }
 @media (max-width: 340px) { .header-search input { width: 24px; } .logo { font-size: 18px; } }
 .header-actions { flex-shrink: 0; }
-@media (min-width: 1260px) {
-  .site-header .container { max-width: 1280px; padding: 0 32px; gap: 40px; }
-  .main-nav { display: flex; flex: 1; justify-content: center; }
+@media (min-width: 1360px) {
+  .site-header .container { max-width: 1440px; padding: 0 32px; gap: 32px; }
+  .main-nav { display: flex; flex: 1; justify-content: center; gap: 22px; font-size: 15px; }
   .menu-btn { display: none; }
-  .header-search input { width: 150px; }
-  .header-actions { gap: 24px; }
+  .header-search input { width: 100px; }
+  .header-actions { gap: 20px; }
 }
-@media (min-width: 1440px) {
-  .site-header .container { gap: 56px; }
-  .main-nav { gap: 32px; font-size: 16px; }
-  .header-search input { width: 170px; }
+@media (min-width: 1600px) {
+  .site-header .container { gap: 48px; }
+  .main-nav { gap: 30px; font-size: 16px; }
+  .header-search input { width: 150px; }
+}
 }
 
 /* ---------- Hero ---------- */
