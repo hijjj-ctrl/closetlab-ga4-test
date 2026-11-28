@@ -61,7 +61,8 @@ body.menu-open .site-header { background: var(--bg); backdrop-filter: none; }
   height: 72px;
 }
 .logo { font-family: var(--font-display); font-size: 20px; font-weight: 700; letter-spacing: 0.08em; white-space: nowrap; flex-shrink: 0; }
-.main-nav { display: none; gap: 28px; font-size: 14px; }
+.main-nav { display: none; gap: 26px; font-size: 15px; white-space: nowrap; }
+.main-nav a { white-space: nowrap; }
 .main-nav a:hover { color: var(--accent); }
 .header-actions { display: flex; align-items: center; gap: 12px; }
 .header-search form {
@@ -99,9 +100,22 @@ body.menu-open .site-header { background: var(--bg); backdrop-filter: none; }
 .menu-panel a { display: block; padding: 14px 0; border-bottom: 1px solid var(--border); font-size: 16px; letter-spacing: 0.06em; }
 .menu-panel a:active { color: var(--accent); }
 
-@media (min-width: 860px) {
-  .main-nav { display: flex; }
+/* ヘッダー: 項目が多いため、1260px以上でメニューを横並びにする(それ未満はハンバーガー) */
+.site-header .container { gap: 12px; }
+@media (max-width: 400px) { .site-header .container { padding: 0 16px; } .header-actions { gap: 8px; } .header-search input { width: 40px; } }
+@media (max-width: 340px) { .header-search input { width: 24px; } .logo { font-size: 18px; } }
+.header-actions { flex-shrink: 0; }
+@media (min-width: 1260px) {
+  .site-header .container { max-width: 1280px; padding: 0 32px; gap: 40px; }
+  .main-nav { display: flex; flex: 1; justify-content: center; }
   .menu-btn { display: none; }
+  .header-search input { width: 150px; }
+  .header-actions { gap: 24px; }
+}
+@media (min-width: 1440px) {
+  .site-header .container { gap: 56px; }
+  .main-nav { gap: 32px; font-size: 16px; }
+  .header-search input { width: 170px; }
 }
 
 /* ---------- Hero ---------- */
