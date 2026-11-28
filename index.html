@@ -254,7 +254,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 // 商品カード一覧の共通処理(トップページ・商品一覧ページ共通)
 // initProductGrid({ gridId, listName, products, filterId })
 //   ・商品カードを描画し、view_item_list を送る
-//   ・商品画像/商品名/「詳細を見る」のどれを押しても、商品詳細ページへ移動(select_item を送る)
+//   ・商品画像/商品名のどちらを押しても、商品詳細ページへ移動(select_item を送る)
 //   ・filterId を渡すと、カテゴリ絞り込みボタンを作る(filter_select を送る)
 // ============================================================
 function initProductGrid(opts) {
@@ -279,7 +279,7 @@ function initProductGrid(opts) {
           '<div class="product-price">¥' + p.price.toLocaleString() + '</div>' +
           '<p class="product-desc">' + p.desc + '</p>' +
           '<div class="product-actions">' +
-            '<a class="btn-outline btn" href="' + href + '" data-view-detail="' + p.id + '">詳細を見る</a>' +
+            '' +
             '<button class="btn" data-quick-add="' + p.id + '">カートに追加</button>' +
             '<button class="btn-outline btn" data-quick-wish="' + p.id + '" style="flex:0 0 auto; padding:10px 14px">' + (isInWishlist(p.id) ? '♥' : '♡') + '</button>' +
           '</div>' +
