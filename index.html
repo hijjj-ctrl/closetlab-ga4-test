@@ -387,7 +387,7 @@ function initMiniRow(opts) {
   const chipEl = document.getElementById("cat-chips");
   chipEl.innerHTML = '<a class="cat-chip" href="products.html" data-cat-tile="ALL">すべて</a>' +
     PRODUCT_CATEGORIES.map(function (c) {
-      return '<a class="cat-chip" href="products.html?cat=' + encodeURIComponent(c) + '" data-cat-tile="' + c + '">' + c + '</a>';
+      return '<a class="cat-chip" href="' + categoryUrl(c) + '" data-cat-tile="' + c + '">' + c + '</a>';
     }).join("");
   chipEl.addEventListener("click", function (e) {
     const chip = e.target.closest("[data-cat-tile]");
