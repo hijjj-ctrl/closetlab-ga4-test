@@ -1,2 +1,10 @@
+# TONE LAB(GA4/SEO学習用のデモサイト)
+# 注意: GitHub Pagesのプロジェクトサイトでは、この場所(/closetlab-ga4-test/robots.txt)は
+#       検索エンジンに読まれません(読まれるのはドメイン直下の /robots.txt のみ)。
+#       学習・確認用として置いています。
+# simulate.html は Disallow にしていません。Disallow にすると、ページ内の noindex が
+# 読まれなくなるため、ページ側の noindex で検索結果から除外しています。
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://hijjj-ctrl.github.io/closetlab-ga4-test/sitemap.xml

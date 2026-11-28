@@ -78,6 +78,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="products.html">商品一覧</a>
       <a href="assets/pdf/catalog.pdf">CATALOG</a>
       <a href="index.html#journal">JOURNAL</a>
+      <a href="style-care/">STYLE & CARE</a>
       <a href="index.html#faq">FAQ</a>
       <a href="contact.html">CONTACT</a>
     </nav>
@@ -96,6 +97,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="menu-panel" data-menu-panel>
     <a href="index.html">HOME</a>
     <a href="index.html#journal">JOURNAL</a>
+    <a href="style-care/">STYLE & CARE</a>
     <a href="wishlist.html">お気に入り</a>
     <a href="products.html">商品一覧</a>
     <a href="assets/pdf/catalog.pdf">CATALOG</a>
@@ -107,7 +109,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="hero">
   <div class="container">
-    <a class="news-pill" href="journal.html?id=6" data-journal-id="6">2026.10.18 サイトリニューアル</a>
+    <a class="news-pill" id="hero-promo" href="journal.html?id=8" data-journal-id="8">2026.11.29 【12/24・25限定】クリスマスプレゼントのお知らせ</a>
     <h1>わたしらしく、<br>旬をまとう。</h1>
     <p>毎日に寄り添う、心地よいベーシック。</p>
     <div class="hero-cta">
@@ -168,7 +170,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<section class="section section-alt" id="catalog">
+<section class="section section-alt" id="style-care">
+  <div class="container">
+    <div class="row-head">
+      <div><span class="eyebrow">STYLE &amp; CARE</span><h2>着こなしとお手入れ</h2></div>
+      <a class="row-more" href="style-care/">もっと見る ›</a>
+    </div>
+    <a class="care-card" href="style-care/cashmere-care.html" data-care-card="cashmere-care">
+      <span class="care-card-img" style="background:#E3D5BF"><img src="assets/images/care-cashmere-1.jpg" alt="カシミアのセーターをブラシで整えている手元" loading="lazy" onerror="this.remove()"></span>
+      <span class="care-card-body">
+        <span class="care-card-tag">お手入れ</span>
+        <strong>カシミア素材のセーターやコートのお手入れ|毎日のケアから自宅での洗い方まで</strong>
+        <span class="care-card-text">ブラッシングや休ませ方、自宅での洗い方、乾かし方、しまい方のコツを、Q&amp;Aでまとめました。</span>
+        <span class="care-card-more">記事を読む ›</span>
+      </span>
+    </a>
+  </div>
+</section>
+
+<section class="section" id="catalog">
   <div class="container">
     <div class="catalog-banner">
       <span class="eyebrow">CATALOG</span>
@@ -204,6 +224,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div>
         <a href="index.html">HOME</a>
         <a href="index.html#concept">CONCEPT</a>
+        <a href="style-care/">STYLE &amp; CARE</a>
         <a href="products.html">商品一覧</a>
         <a href="index.html#faq">FAQ</a>
         <a href="contact.html">CONTACT</a>
@@ -373,6 +394,19 @@ function initMiniRow(opts) {
   // ---------- 新着アイテム(カテゴリの違う3点: アウター / ワンピース / ボトムス) ----------
   const NEW_IDS = ["6", "7", "2"];
   initMiniRow({ rootId: "row-new", listName: "トップページ 新着", products: NEW_IDS.map(getProductById) });
+
+  // ---------- プロモーション計測: ヒーローのお知らせ帯(view_promotion / select_promotion) ----------
+  (function () {
+    const pill = document.getElementById("hero-promo");
+    const params = { promotion_id: "XMAS_ONLINE_2026", promotion_name: "クリスマスプレゼント(オンライン)", creative_name: "hero_news_pill", creative_slot: "hero" };
+    if (pill && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver(function (entries) {
+        if (entries.some(function (e) { return e.isIntersecting; })) { sendEvent("view_promotion", params); io.disconnect(); }
+      }, { threshold: 0.5 });
+      io.observe(pill);
+    }
+    if (pill) pill.addEventListener("click", function () { sendEvent("select_promotion", params); });
+  })();
 
   // ---------- Journal(最新1件を大きく、残りは一覧。記事データは js/journal.js) ----------
   const latest = JOURNAL_POSTS[0];

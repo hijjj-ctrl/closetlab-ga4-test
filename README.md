@@ -116,3 +116,23 @@ GA4の「カスタム定義」で、イベントスコープのカスタムデ�
 - 既定値は、すべて `denied`(同意前は、計測を制限)。バナーで「同意する」を選ぶと `granted` に更新されます。
 - 選択は、ブラウザの localStorage に保存され、次回以降は、最初から反映されます。
 - 試したいときは、開発者ツールで `closetlab_consent_v1` を削除して、再読み込みしてください。
+
+
+## SEO・AIO学習用の土台(2026-11-28)
+- `sitemap.xml`: 公開ページの一覧。Search Consoleの「サイトマップ」から送信する
+- `robots.txt`: サイトマップの場所を記載(GitHub Pagesのプロジェクトサイトでは検索エンジンに読まれない。確認用)
+- 全ページ: 固有のtitle/description、canonical、OGP、デモサイトの表記(上部の帯とフッター)
+- インデックス対象: index / products / product / journal / contact。noindex: cart / checkout / thanks / wishlist / search / simulate / 404
+- BreadcrumbList(パンくずの構造化データ): products / contact は静的、product / journal は商品・記事ごとにJavaScriptで生成(静的ページ化するまでの暫定)
+- `assets/images/ogp.jpg`: SNS共有用の画像(1200×630)
+
+
+## STYLE & CARE と新春セール告知(2026-11-29)
+- `style-care/index.html`: STYLE & CARE の一覧ページ(ジャーナルとは別のコーナー)
+- `style-care/cashmere-care.html`: カシミアのお手入れ記事(Q&A形式、比較表、Article + BreadcrumbList の構造化データ、関連商品への内部リンク)
+- `journal.html?id=7`: 【店舗限定】新春セール開催のお知らせ(2027/1/5〜1/11、最大30%OFF。すべて架空)
+- 新しい画像(4枚): `assets/images/journal-6.jpg`, `care-cashmere-1.jpg`, `care-cashmere-2.jpg`, `care-cashmere-3.jpg`
+- ナビ(ヘッダー、ハンバーガー、フッター)に STYLE & CARE を追加。トップに紹介枠を追加
+- 新しい計測イベント(プロモーション): `view_promotion`, `select_promotion`, `store_coupon_view`
+  - パラメータ: `promotion_id`, `promotion_name`, `creative_name`, `creative_slot`
+  - 既存のイベント名・dataLayerは変更なし。GTM側の追加設定が必要(gtm/GTM設定ガイド.md の「追加分」を参照)

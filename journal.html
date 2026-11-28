@@ -7,13 +7,13 @@
 <!-- SEO:start -->
 <meta name="description" content="TONE LABのジャーナルです。新作や再入荷、お知らせなどの最新情報をお届けします。GA4・SEO学習用の架空のサイトで、実在の店舗ではなく、購入・発送はできません。">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<link rel="canonical" href="https://hijjj-ctrl.github.io/closetlab-ga4-test/journal.html?id=6">
+<link rel="canonical" href="https://hijjj-ctrl.github.io/closetlab-ga4-test/journal.html?id=8">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="TONE LAB(デモサイト)">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="ジャーナル|TONE LAB【デモサイト】">
 <meta property="og:description" content="TONE LABのジャーナルです。新作や再入荷、お知らせなどの最新情報をお届けします。GA4・SEO学習用の架空のサイトで、実在の店舗ではなく、購入・発送はできません。">
-<meta property="og:url" content="https://hijjj-ctrl.github.io/closetlab-ga4-test/journal.html?id=6">
+<meta property="og:url" content="https://hijjj-ctrl.github.io/closetlab-ga4-test/journal.html?id=8">
 <meta property="og:image" content="https://hijjj-ctrl.github.io/closetlab-ga4-test/assets/images/ogp.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -78,6 +78,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="products.html">商品一覧</a>
       <a href="assets/pdf/catalog.pdf">CATALOG</a>
       <a href="index.html#journal">JOURNAL</a>
+      <a href="style-care/">STYLE & CARE</a>
       <a href="index.html#faq">FAQ</a>
       <a href="contact.html">CONTACT</a>
     </nav>
@@ -96,6 +97,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="menu-panel" data-menu-panel>
     <a href="index.html">HOME</a>
     <a href="index.html#journal">JOURNAL</a>
+    <a href="style-care/">STYLE & CARE</a>
     <a href="wishlist.html">お気に入り</a>
     <a href="products.html">商品一覧</a>
     <a href="assets/pdf/catalog.pdf">CATALOG</a>
@@ -177,7 +179,54 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     '<span class="eyebrow">' + post.tag + '</span>' +
     '<h1 style="margin:8px 0 4px">' + post.title + '</h1>' +
     '<p style="color:var(--text-soft);font-size:13px;margin-bottom:32px">' + post.date + '</p>' +
-    post.body.map(p => '<p style="margin-bottom:20px">' + p + '</p>').join('');
+    post.body.map(p => '<p style="margin-bottom:20px">' + p + '</p>').join('') +
+    (post.promo
+      ? '<div class="promo-box" id="promo-box">' +
+          '<span class="promo-label">' + post.promo.label + '</span>' +
+          '<strong class="promo-headline">' + post.promo.headline + '</strong>' +
+          '<span class="promo-period">期間: ' + post.promo.period + '</span>' +
+          (post.promo.couponCode
+            ? '<button type="button" class="btn" id="coupon-btn">店頭クーポンを表示</button>' +
+              '<div class="coupon-card" id="coupon-card" hidden>' +
+                '<span class="coupon-title">店頭でスタッフにお見せください</span>' +
+                '<span class="coupon-code">' + post.promo.couponCode + '</span>' +
+                '<span class="coupon-note">※デモ表示です。実際には使えません。</span>' +
+              '</div>'
+            : '') +
+          (post.promo.cta ? '<a class="btn" id="promo-cta" href="' + post.promo.cta.href + '">' + post.promo.cta.text + '</a>' : '') +
+        '</div>'
+      : '');
+
+  // ---------- プロモーション計測(view_promotion / store_coupon_view) ----------
+  if (post.promo) {
+    const promoParams = function (slot, creative) {
+      return { promotion_id: post.promo.id, promotion_name: post.promo.name, creative_name: creative, creative_slot: slot };
+    };
+    const promoBox = document.getElementById("promo-box");
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(function (entries) {
+        if (entries.some(function (e) { return e.isIntersecting; })) {
+          sendEvent("view_promotion", promoParams("journal_body", "journal_sale_box"));
+          io.disconnect();
+        }
+      }, { threshold: 0.5 });
+      io.observe(promoBox);
+    }
+    let couponShown = false;
+    const ctaEl = document.getElementById("promo-cta");
+    if (ctaEl) ctaEl.addEventListener("click", function () {
+      sendEvent("select_promotion", promoParams("journal_body", "journal_promo_cta"));
+    });
+    const couponBtn = document.getElementById("coupon-btn");
+    if (couponBtn) couponBtn.addEventListener("click", function () {
+      document.getElementById("coupon-card").hidden = false;
+      this.hidden = true;
+      if (!couponShown) {
+        couponShown = true;
+        sendEvent("store_coupon_view", promoParams("journal_body", "journal_sale_box"));
+      }
+    });
+  }
 
   // GA4推奨イベント: select_contentの受け皿(記事詳細を実際に閲覧したことを計測)
   sendEvent("select_content", {
