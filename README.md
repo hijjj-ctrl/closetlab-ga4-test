@@ -136,3 +136,10 @@ GA4の「カスタム定義」で、イベントスコープのカスタムデ�
 - 新しい計測イベント(プロモーション): `view_promotion`, `select_promotion`, `store_coupon_view`
   - パラメータ: `promotion_id`, `promotion_name`, `creative_name`, `creative_slot`
   - 既存のイベント名・dataLayerは変更なし。GTM側の追加設定が必要(gtm/GTM設定ガイド.md の「追加分」を参照)
+
+
+## サイズガイドと素材ガイド(2026-11-29)
+- `size-guide.html`: サイズガイド(洋服・靴・小物の表、測り方、商品別のサイズ展開)。数値は架空のサンプル
+- `style-care/material-guide.html`: 素材ガイド(ウール・カシミア・ニット・レザー・コットンの比較表と選び方)
+- 相互リンク: 商品ページ(サイズの下)、フッター(SIZE GUIDE)、お手入れ記事、STYLE & CARE の一覧
+- `assets/images/catalog-cover.jpg`: トップページのカタログ欄の表紙画像
