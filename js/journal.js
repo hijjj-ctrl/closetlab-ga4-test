@@ -7,8 +7,7 @@
 //   journal-3.jpg … 2026 Fall-Winterの新作予約開始
 //   journal-4.jpg … 年末年始休業のお知らせ
 //   journal-5.jpg … サイトリニューアル
-//   journal-6.jpg … 新春セール(店舗限定)の旧画像 → journal-8.jpg に差し替え(journal-8 が無い時は journal-6 を表示)
-//   journal-8.jpg … 新春セール(店舗限定)
+//   journal-6.jpg … 新春セール(店舗限定。店内の写真。12/30にこのまま使うと決定)
 //   journal-9.jpg … 年末年始オンラインセール
 //   journal-7.jpg … クリスマスプレゼント(オンライン)
 // ============================================================
@@ -45,8 +44,7 @@ const JOURNAL_POSTS = [
     date: "2026.11.29",
     tag: "NEWS",
     title: "【店舗限定】新春セール開催のお知らせ",
-    image: "assets/images/journal-8.jpg",
-    imageFallback: "assets/images/journal-6.jpg",
+    image: "assets/images/journal-6.jpg",
     color: "#D9C3A3",
     // 記事内に表示するプロモーション枠(クーポン表示ボタン)。GA4の view_promotion / store_coupon_view の計測に使います
     promo: {
@@ -123,6 +121,8 @@ const JOURNAL_POSTS = [
     tag: "VIDEO",
     title: "ブランドイメージ動画を公開しました",
     videoId: "rrmbZ-tk2s4",
+    image: "assets/images/journal-video.jpg",
+    color: "#4A4A3A",
     body: [
       "ブランドの世界観をより深く感じていただける、ブランドイメージ動画を公開しました。",
       "ぜひ映像とともに、私たちが大切にする空気感をお楽しみください。"
@@ -173,11 +173,10 @@ function getJournalPostById(id) {
   return JOURNAL_POSTS.find(p => p.id === String(id));
 }
 
-// 一覧用のサムネイル画像URL(動画記事はYouTubeのサムネイルを使用)
+// 一覧用のサムネイル画像URL(画像が指定されていればそれを使う。動画記事で画像が無い時だけYouTubeのサムネイル)
 function journalThumbUrl(post) {
-  return post.videoId
-    ? "https://i.ytimg.com/vi/" + post.videoId + "/hqdefault.jpg"
-    : post.image;
+  if (post.image) return post.image;
+  return post.videoId ? "https://i.ytimg.com/vi/" + post.videoId + "/hqdefault.jpg" : "";
 }
 
 // 画像が無い時の表示。imageFallback があれば、その画像に切り替え、それも無ければ画像を消す
