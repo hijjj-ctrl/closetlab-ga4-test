@@ -121,7 +121,7 @@ const JOURNAL_POSTS = [
     tag: "VIDEO",
     title: "ブランドイメージ動画を公開しました",
     videoId: "rrmbZ-tk2s4",
-    image: "assets/images/journal-video-2.jpg",
+    image: "assets/images/journal-video-3.jpg",
     color: "#2F5F73",
     body: [
       "ブランドの世界観をより深く感じていただける、ブランドイメージ動画を公開しました。",
