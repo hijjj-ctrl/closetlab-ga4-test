@@ -126,8 +126,8 @@ const JOURNAL_POSTS = [
     body: [
       "ブランドの世界観をより深く感じていただける、ブランドイメージ動画を公開しました。",
       "ぜひ映像とともに、私たちが大切にする空気感をお楽しみください。",
-      "※この動画は、GA4・SEO学習のデモ用に、外部のクリエイティブ・コモンズの動画を使っています。TONE LABが制作した動画ではありません。",
-      "動画:<a href=\"https://www.youtube.com/watch?v=rrmbZ-tk2s4\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"text-decoration:underline\">「Fashion Woman 4K Images」</a> / Design And Color(YouTube、クリエイティブ・コモンズ表示ライセンス)。動画の説明によると、AIで作られた画像で構成され、音楽は「Nomyn - Momentum」(Nomyn、CC BY 3.0)です。"
+      "※この動画は、GA4・SEO学習のデモ用に、外部のYouTube動画を埋め込んで表示しています。TONE LABが制作した動画ではありません。",
+      "動画:<a href=\"https://www.youtube.com/watch?v=rrmbZ-tk2s4\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"text-decoration:underline\">「Fashion Woman 4K Images」</a> / Design And Color(YouTube)。動画の説明によると、AIで作られた画像で構成され、音楽は「Nomyn - Momentum」(Nomyn、CC BY 3.0)です。"
     ]
   },
   {
