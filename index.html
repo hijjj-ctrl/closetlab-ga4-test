@@ -78,7 +78,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="products.html">商品一覧</a>
       <a href="size-guide.html">サイズガイド</a>
       <a href="assets/pdf/catalog.pdf">CATALOG</a>
-      <a href="index.html#journal">JOURNAL</a>
+      <a href="journal-list.html">JOURNAL</a>
       <a href="style-care/">STYLE & CARE</a>
       <a href="index.html#faq">FAQ</a>
       <a href="contact.html">CONTACT</a>
@@ -97,7 +97,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
   <div class="menu-panel" data-menu-panel>
     <a href="index.html">HOME</a>
-    <a href="index.html#journal">JOURNAL</a>
+    <a href="journal-list.html">JOURNAL</a>
     <a href="style-care/">STYLE & CARE</a>
     <a href="wishlist.html">お気に入り</a>
     <a href="products.html">商品一覧</a>
@@ -169,6 +169,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div id="journal-featured"></div>
       <div class="journal-list" id="journal-list"></div>
     </div>
+    <div class="center store-more"><a href="journal-list.html" class="btn btn-lg" id="all-journal-link">JOURNALをすべて見る</a></div>
   </div>
 </section>
 
@@ -422,7 +423,7 @@ function initMiniRow(opts) {
         '<span class="journal-feature-more">記事を読む ›</span>' +
       '</span>' +
     '</a>';
-  document.getElementById("journal-list").innerHTML = JOURNAL_POSTS.slice(1).map(function (post) {
+  document.getElementById("journal-list").innerHTML = JOURNAL_POSTS.slice(1, 4).map(function (post) {
     return '<a class="journal-item" data-journal-id="' + post.id + '" href="journal.html?id=' + post.id + '">' +
       '<span class="journal-thumb" style="background:' + (post.videoId ? '#000' : post.color) + '"><img src="' + journalThumbUrl(post) + '" alt="" style="object-position:' + (post.thumbPos || '50% 50%') + '" ' + journalImgOnerror(post) + '></span>' +
       '<span class="journal-date">' + post.date + '</span>' +
