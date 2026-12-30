@@ -121,11 +121,13 @@ const JOURNAL_POSTS = [
     tag: "VIDEO",
     title: "ブランドイメージ動画を公開しました",
     videoId: "rrmbZ-tk2s4",
-    image: "assets/images/journal-video.jpg",
-    color: "#4A4A3A",
+    image: "assets/images/journal-video-2.jpg",
+    color: "#2F5F73",
     body: [
       "ブランドの世界観をより深く感じていただける、ブランドイメージ動画を公開しました。",
-      "ぜひ映像とともに、私たちが大切にする空気感をお楽しみください。"
+      "ぜひ映像とともに、私たちが大切にする空気感をお楽しみください。",
+      "※この動画は、GA4・SEO学習のデモ用に、外部のクリエイティブ・コモンズの動画を使っています。TONE LABが制作した動画ではありません。",
+      "動画:<a href=\"https://www.youtube.com/watch?v=rrmbZ-tk2s4\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"text-decoration:underline\">「Fashion Woman 4K Images」</a> / Design And Color(YouTube、クリエイティブ・コモンズ表示ライセンス)。動画の説明によると、AIで作られた画像で構成され、音楽は「Nomyn - Momentum」(Nomyn、CC BY 3.0)です。"
     ]
   },
   {
