@@ -27,7 +27,7 @@ GA4・GTM・BigQuery・Looker Studio の学習用に作った、架空のECサ�
 | ファイル | 内容 |
 |---|---|
 | index.html | トップ(ヒーロー、コンセプト、カテゴリ(一覧へのリンク)・新着3点・コンセプト・ジャーナル、カタログ、ジャーナル、FAQ) |
-| products.html | 商品一覧(全12点とカテゴリ絞り込み) |
+| products.html | 商品一覧(全17点とカテゴリ絞り込み) |
 | product.html | 商品詳細(カラー・サイズ選択、カートに追加、お気に入り、関連商品) |
 | cart.html / checkout.html / thanks.html | カート → 購入手続き → 完了 |
 | wishlist.html | お気に入り |
@@ -38,7 +38,7 @@ GA4・GTM・BigQuery・Looker Studio の学習用に作った、架空のECサ�
 | simulate.html | **イベントシミュレーター**(ECイベントをまとめて自動送信、UTM付きリンク集) |
 
 データの置き場所:
-- 商品: `js/products.js`(12点。色・サイズも、ここで設定)
+- 商品: `js/products.js`(17点。色・サイズも、ここで設定)
 - ジャーナル記事: `js/journal.js`(新しい記事ほど上に追加)
 - 配色: `css/style.css` の先頭の `:root`(ナチュラルカラー)
 
@@ -143,3 +143,40 @@ GA4の「カスタム定義」で、イベントスコープのカスタムデ�
 - `style-care/material-guide.html`: 素材ガイド(ウール・カシミア・ニット・レザー・コットンの比較表と選び方)
 - 相互リンク: 商品ページ(サイズの下)、フッター(SIZE GUIDE)、お手入れ記事、STYLE & CARE の一覧
 - `assets/images/catalog-cover.jpg`: トップページのカタログ欄の表紙画像
+
+
+## 商品ごとの静的ページ(2026-11-29)
+- `products/<slug>.html` × 12: 商品ごとの専用ページ(Product + BreadcrumbList の構造化データ。名前・画像・説明・価格・在庫のみ。レビュー・評価は入れない)
+- `js/products.js`: 各商品に `slug` を追加。リンクは `productUrl(product)` で作る
+- `product.html?id=N` は、旧URLとして残している(canonicalは新URL)。simulate.html のリンクなどを壊さないため
+- dataLayer のイベント名(view_item など)は変更なし。変わるのは、ページのURL(page_location / page_path)だけ
+
+
+## カテゴリページ(2026-11-29)
+- `category/<slug>.html` × 7(tops, onepiece, bottoms, outerwear, shoes, bags, accessories): カテゴリごとの専用ページ。固有のtitle・説明文・canonical(パラメータなし)、BreadcrumbList と ItemList の構造化データ
+- `products.html`(商品一覧)は、これまでどおり、JavaScriptで絞り込める(`filter_select` を送る)。canonical は `products.html` のまま。`?cat=` つきのURLも動く
+- トップページの「カテゴリから探す」は、カテゴリページに移動する(`select_content` は、そのまま)
+- カテゴリページの商品一覧は、`view_item_list` の `item_list_name` が「カテゴリページ(○○)」になる
+
+
+## 404ページ(2026-11-29)
+- `404.html`: title は「404 | TONE LAB」、noindex。トップ、商品一覧、お問い合わせ、カテゴリ、STYLE & CARE などへのリンク付き
+- `<base href="/closetlab-ga4-test/">` で、深い階層の存在しないURLでも、CSSとリンクが正しく動くようにしている(リポジトリ名を変えたら、ここも直す)
+- `page_not_found` イベント(page_path つき)は、そのまま
+
+
+## 商品追加(2026-12-29)
+- 商品13〜17を追加: フェイクレザーショートジャケット(アウター)、軽量中綿ステンカラーコート(アウター)、ショルダーバッグ(ミニ)(バッグ)、ニット手袋(小物)、ニットキャップ(小物)
+- 画像: `assets/images/product-13.jpg` 〜 `product-17.jpg`
+- 追加・更新したファイル: `js/products.js` / `products/<slug>.html`(5本追加、全商品の「あわせて見たい」を更新) / `products.html` / `category/outerwear.html`・`bags.html`・`accessories.html` / `size-guide.html` / `sitemap.xml`・`sitemap-main.xml`
+- イベント名・パラメータの変更はありません(GTMの変更は不要)。item_id は SKU013〜SKU017。
+- 価格・サイズ・素材の記載は、すべてサンプルです。
+
+
+## 年末年始オンラインセール(2026-12-30〜2027-01-09)
+- 対象: ウールジャケット / カシミアのウールコート / カシミアのモヘアセーター / ケーブルニットカーディガン / ニットワンピース / ウールマフラー(10%OFF)
+- `js/products.js`: セール中の商品は、price がセール価格、regularPrice が通常価格、saleUntil が終了日。終了後は regularPrice と saleUntil の2行を消し、price を通常価格に戻す
+- 商品ページの価格表示と構造化データ(price と priceValidUntil)は、HTMLに書いてある。戻す時は、同じファイルを入れ替える(1/10用の「戻し用ファイル」を別に用意)
+- GA4: items に標準のパラメータ `discount`(値引き額)を追加。イベント名は変更なし。プロモーションIDは `YEAREND_ONLINE_SALE_2026`(トップのお知らせ帯と、JOURNAL記事 id=9)
+- JOURNAL: id=9 を追加(2026.12.30)。終了後は `ended: true` にすると、「このセールは終了しました」と表示され、プロモーション枠が消える
+- 画像: `journal-9.jpg`(オンラインセール)、`journal-8.jpg`(新春セール店舗。無い時は journal-6.jpg を表示)、`hero-winter.jpg`(トップ。無い時は hero.jpg を表示)
