@@ -7,13 +7,68 @@
 //   journal-3.jpg … 2026 Fall-Winterの新作予約開始
 //   journal-4.jpg … 年末年始休業のお知らせ
 //   journal-5.jpg … サイトリニューアル
-//   journal-6.jpg … 新春セール(店舗限定)
+//   journal-6.jpg … 新春セール(店舗限定)の旧画像 → journal-8.jpg に差し替え(journal-8 が無い時は journal-6 を表示)
+//   journal-8.jpg … 新春セール(店舗限定)
+//   journal-9.jpg … 年末年始オンラインセール
 //   journal-7.jpg … クリスマスプレゼント(オンライン)
 // ============================================================
 const JOURNAL_POSTS = [
   {
-    id: "8",
+    id: "9",
+    date: "2026.12.30",
+    tag: "NEWS",
+    title: "【オンライン限定】年末年始セール開催のお知らせ",
+    image: "assets/images/journal-9.jpg",
+    color: "#D8C9AE",
+    ended: false,
+    promo: {
+      id: "YEAREND_ONLINE_SALE_2026",
+      name: "年末年始オンラインセール",
+      label: "オンライン限定",
+      headline: "冬物6点 10%OFF",
+      period: "2026年12月30日(水)〜2027年1月9日(土)",
+      cta: { text: "商品一覧を見る(ダミー)", href: "products.html" }
+    },
+    body: [
+      "TONE LABのオンラインストアで、年末年始セールを開催いたします。期間は、2026年12月30日(水)から、2027年1月9日(土)までです。",
+      "対象は、秋冬の主力商品6点です。10%OFFでご案内します。商品ページには、通常価格と、セール価格を並べて表示しています。",
+      "対象の商品(価格は税込)<br>・<a href=\"products/wool-jacket.html\" data-view-detail=\"3\">ウールジャケット</a> 30,000円 → 27,000円<br>・<a href=\"products/cashmere-wool-coat.html\" data-view-detail=\"6\">カシミアのウールコート</a> 109,000円 → 98,100円<br>・<a href=\"products/cashmere-mohair-sweater.html\" data-view-detail=\"5\">カシミアのモヘアセーター</a> 40,000円 → 36,000円<br>・<a href=\"products/cable-knit-cardigan.html\" data-view-detail=\"9\">ケーブルニットカーディガン</a> 12,900円 → 11,610円<br>・<a href=\"products/knit-dress.html\" data-view-detail=\"7\">ニットワンピース</a> 15,900円 → 14,310円<br>・<a href=\"products/wool-muffler.html\" data-view-detail=\"12\">ウールマフラー</a> 12,900円 → 11,610円",
+      "新商品や、上記以外の商品は、通常の価格です。",
+      "年末年始は、12月28日(月)〜1月4日(月)がお休みとなります。ご注文は、お休み中も受け付けますが、発送は1月5日(火)以降になります。",
+      "1月5日(火)からは、店舗で、最大30%OFFの新春セールも開催します(店舗限定)。オンラインのセールとは、別の企画です。<a href=\"journal.html?id=7\" data-journal-id=\"7\" style=\"text-decoration:underline\">新春セールの詳細は、こちら</a>。",
+      "カシミアやウールの冬物は、<a href=\"style-care/cashmere-care.html\" style=\"text-decoration:underline\">お手入れの記事</a>と、<a href=\"style-care/material-guide.html\" style=\"text-decoration:underline\">素材ガイド</a>も、あわせてご覧ください。",
+      "※このセールは、GA4・SEO学習用に作った架空の企画です。実在の店舗はなく、実際の販売や発送はありません。"
+    ]
+  },
+  {
+    id: "7",
     date: "2026.11.29",
+    tag: "NEWS",
+    title: "【店舗限定】新春セール開催のお知らせ",
+    image: "assets/images/journal-8.jpg",
+    imageFallback: "assets/images/journal-6.jpg",
+    color: "#D9C3A3",
+    // 記事内に表示するプロモーション枠(クーポン表示ボタン)。GA4の view_promotion / store_coupon_view の計測に使います
+    promo: {
+      id: "NEWYEAR_STORE_SALE_2027",
+      name: "新春店舗限定セール",
+      label: "店舗限定",
+      headline: "新春セール 最大30%OFF",
+      period: "2027年1月5日(火)〜1月11日(月)",
+      couponCode: "NEWYEAR-STORE-DEMO"
+    },
+    body: [
+      "TONE LABの店舗で、新春セールを開催いたします。期間は、2027年1月5日(火)から1月11日(月)までの7日間です。",
+      "対象は、秋冬のコート、ニット、マフラーなど、店舗にある在庫のお品です。最大30%OFFでご案内します。なお、このセールは店舗限定の企画で、オンラインストアは対象外となります。",
+      "セール期間中、下の「店頭クーポンを表示」の画面を、店頭のスタッフにお見せください。カシミア製品のお手入れにお使いいただける、ブラシを数量限定でプレゼントいたします。",
+      "カシミアのセーターやコートを、これから長く着たい方は、<a href=\"style-care/cashmere-care.html\" style=\"text-decoration:underline\">「カシミア素材のセーターやコートのお手入れ」</a>もあわせてご覧ください。",
+      "オンラインストアでは、12月30日(水)から1月9日(土)まで、冬物6点が10%OFFの年末年始セールを開催しています。<a href=\"journal.html?id=9\" data-journal-id=\"9\" style=\"text-decoration:underline\">オンラインセールの詳細は、こちら</a>。",
+      "※このセールは、GA4・SEO学習用に作った架空の企画です。実在の店舗はなく、実際の販売やクーポンのご利用はできません。"
+    ]
+  },
+  {
+    id: "8",
+    date: "2026.11.28",
     tag: "NEWS",
     title: "【12/24・25限定】オンラインストアご購入のお客様へ、クリスマスプレゼント",
     image: "assets/images/journal-7.jpg",
@@ -32,30 +87,6 @@ const JOURNAL_POSTS = [
       "このプレゼントは、オンラインストアのご購入が対象です。店舗でのご購入は対象外となります。1月の店舗限定セールとは別の企画です。",
       "なお、年末年始は、12月28日(月)〜1月4日(月)がお休みとなります。ご注文は、お休み中も受け付けますが、発送は1月5日以降になります。",
       "※この企画は、GA4・SEO学習用に作った架空のものです。実在の店舗はなく、実際の販売やプレゼントの発送はありません。"
-    ]
-  },
-  {
-    id: "7",
-    date: "2026.11.28",
-    tag: "NEWS",
-    title: "【店舗限定】新春セール開催のお知らせ",
-    image: "assets/images/journal-6.jpg",
-    color: "#D9C3A3",
-    // 記事内に表示するプロモーション枠(クーポン表示ボタン)。GA4の view_promotion / store_coupon_view の計測に使います
-    promo: {
-      id: "NEWYEAR_STORE_SALE_2027",
-      name: "新春店舗限定セール",
-      label: "店舗限定",
-      headline: "新春セール 最大30%OFF",
-      period: "2027年1月5日(火)〜1月11日(月)",
-      couponCode: "NEWYEAR-STORE-DEMO"
-    },
-    body: [
-      "TONE LABの店舗で、新春セールを開催いたします。期間は、2027年1月5日(火)から1月11日(月)までの7日間です。",
-      "対象は、秋冬のコート、ニット、マフラーなど、店舗にある在庫のお品です。最大30%OFFでご案内します。なお、このセールは店舗限定の企画で、オンラインストアは対象外となります。",
-      "セール期間中、下の「店頭クーポンを表示」の画面を、店頭のスタッフにお見せください。カシミア製品のお手入れにお使いいただける、ブラシを数量限定でプレゼントいたします。",
-      "カシミアのセーターやコートを、これから長く着たい方は、<a href=\"style-care/cashmere-care.html\" style=\"text-decoration:underline\">「カシミア素材のセーターやコートのお手入れ」</a>もあわせてご覧ください。",
-      "※このセールは、GA4・SEO学習用に作った架空の企画です。実在の店舗はなく、実際の販売やクーポンのご利用はできません。"
     ]
   },
   {
@@ -147,4 +178,10 @@ function journalThumbUrl(post) {
   return post.videoId
     ? "https://i.ytimg.com/vi/" + post.videoId + "/hqdefault.jpg"
     : post.image;
+}
+
+// 画像が無い時の表示。imageFallback があれば、その画像に切り替え、それも無ければ画像を消す
+function journalImgOnerror(post) {
+  if (!post.imageFallback) return 'onerror="this.remove()"';
+  return 'onerror="if(!this.dataset.f){this.dataset.f=1;this.src=\'' + post.imageFallback + '\'}else{this.remove()}"';
 }

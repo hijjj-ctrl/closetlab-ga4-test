@@ -105,7 +105,7 @@ function trackViewCart(cartItems) {
       item_category: c.category,
       item_brand: "TONE LAB",
       item_variant: c.variant || undefined,
-      price: c.price,
+      price: c.price, discount: c.discount || 0,
       quantity: c.qty
     }))
   });
@@ -122,7 +122,7 @@ function trackBeginCheckout(cartItems) {
       item_category: c.category,
       item_brand: "TONE LAB",
       item_variant: c.variant || undefined,
-      price: c.price,
+      price: c.price, discount: c.discount || 0,
       quantity: c.qty
     }))
   });
@@ -135,7 +135,7 @@ function trackAddShippingInfo(cartItems, shippingTier) {
     value: value,
     shipping_tier: shippingTier,
     items: cartItems.map(c => ({
-      item_id: c.sku, item_name: c.name, price: c.price, quantity: c.qty
+      item_id: c.sku, item_name: c.name, price: c.price, discount: c.discount || 0, quantity: c.qty
     }))
   });
 }
@@ -147,7 +147,7 @@ function trackAddPaymentInfo(cartItems, paymentType) {
     value: value,
     payment_type: paymentType,
     items: cartItems.map(c => ({
-      item_id: c.sku, item_name: c.name, price: c.price, quantity: c.qty
+      item_id: c.sku, item_name: c.name, price: c.price, discount: c.discount || 0, quantity: c.qty
     }))
   });
 }
@@ -162,7 +162,7 @@ function trackPurchase(transactionId, cartItems, shippingFee, coupon, discount) 
     items: cartItems.map(c => ({
       item_id: c.sku, item_name: c.name, item_category: c.category,
       item_brand: "TONE LAB", item_variant: c.variant || undefined,
-      price: c.price, quantity: c.qty
+      price: c.price, discount: c.discount || 0, quantity: c.qty
     }))
   };
   if (coupon) {
@@ -177,7 +177,7 @@ function trackRefund(transactionId, value, cartItems) {
     currency: "JPY",
     value: value,
     items: (cartItems || []).map(c => ({
-      item_id: c.sku, item_name: c.name, price: c.price, quantity: c.qty
+      item_id: c.sku, item_name: c.name, price: c.price, discount: c.discount || 0, quantity: c.qty
     }))
   });
 }

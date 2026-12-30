@@ -31,6 +31,7 @@ function addToCart(product, quantity, variant) {
       name: product.name,
       category: product.category,
       price: product.price,
+      discount: product.regularPrice ? product.regularPrice - product.price : 0,
       qty: quantity,
       variant: variant || ""
     });
