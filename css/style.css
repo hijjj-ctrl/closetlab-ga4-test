@@ -516,3 +516,9 @@ a.product-thumb { display: block; }
 .nf-block h2 { font-size: 16px; margin-bottom: 16px; }
 .nf-chips { margin-bottom: 0; }
 @media (max-width: 639px) { .nf-wrap { padding: 40px 20px 72px; } .nf-title { font-size: 22px; } .nf-actions .btn { flex: 1 1 100%; } }
+
+/* ---------- セール価格の表示 ---------- */
+.price-regular { color: var(--text-soft); font-size: 0.85em; font-weight: 400; text-decoration: line-through; margin-right: 4px; }
+.price-sale { color: #A8432E; font-weight: 600; }
+.sale-badge { display: inline-block; margin-left: 8px; padding: 2px 8px; border: 1px solid #A8432E; border-radius: 2px; color: #A8432E; font-size: 12px; letter-spacing: 0.05em; vertical-align: middle; }
+.sale-note { margin: -8px 0 20px; color: var(--text-soft); font-size: 13px; }
