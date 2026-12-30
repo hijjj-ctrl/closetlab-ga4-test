@@ -126,11 +126,31 @@ body.menu-open .site-header { background: var(--bg); backdrop-filter: none; }
   text-align: center;
 }
 .hero .news-pill {
-  display: inline-block; font-size: 12px; padding: 6px 14px;
-  border: 1px solid var(--border); border-radius: 999px; margin-bottom: 24px;
-  color: var(--text-soft); background: var(--surface); transition: border-color .2s, color .2s;
+  display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px 12px;
+  max-width: 100%; box-sizing: border-box;
+  font-size: 15px; line-height: 1.5; padding: 12px 22px;
+  border-radius: 999px; margin-bottom: 28px;
+  color: #fff; background: #4A4A26; border: 1px solid #4A4A26;
+  box-shadow: 0 4px 14px rgba(74, 74, 38, 0.22);
+  transition: background .2s, transform .2s, box-shadow .2s;
 }
-.hero .news-pill:hover { border-color: var(--accent); color: var(--accent); }
+.hero .news-pill .news-new {
+  background: var(--mustard); color: #3B2F26; font-size: 12px; font-weight: 700;
+  letter-spacing: 0.08em; padding: 2px 10px; border-radius: 999px;
+}
+.hero .news-pill .news-date { font-size: 13px; opacity: 0.85; letter-spacing: 0.04em; }
+.hero .news-pill .news-title { font-weight: 600; }
+.hero .news-pill .news-arrow { margin-left: 2px; transition: transform .2s; }
+.hero .news-pill:hover { background: #3B3B1C; border-color: #3B3B1C; color: #fff; transform: translateY(-1px); box-shadow: 0 6px 18px rgba(74, 74, 38, 0.3); }
+.hero .news-pill:hover .news-arrow { transform: translateX(3px); }
+@media (max-width: 600px) {
+  .hero .news-pill { font-size: 13px; padding: 10px 16px; border-radius: 18px; gap: 4px 8px; }
+  .hero .news-pill .news-new { font-size: 11px; padding: 1px 8px; }
+  .hero .news-pill .news-date { font-size: 12px; }
+  .hero .news-pill .news-title { flex: 1 1 100%; text-wrap: balance; word-break: auto-phrase; }
+  .hero .news-pill .news-arrow { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .hero .news-pill, .hero .news-pill .news-arrow { transition: none; } }
 .hero h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.5; margin-bottom: 16px; }
 .hero p { color: var(--text-soft); margin-bottom: 40px; }
 .hero-visual {
